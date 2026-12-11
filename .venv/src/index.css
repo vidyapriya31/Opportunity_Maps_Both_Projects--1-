@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #0b111a;
+    color: #f1f5f9;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes pipeFlowForward {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pipeFlowSlow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes impellerSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-pipe-fast {
+  animation: pipeFlowForward 0.55s linear infinite;
+}
+
+.animate-pipe-medium {
+  animation: pipeFlowForward 1.1s linear infinite;
+}
+
+.animate-pipe-slow {
+  animation: pipeFlowSlow 2.2s linear infinite;
+}
+
+.animate-impeller {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: impellerSpin 0.65s linear infinite;
+}
+
+.animate-impeller-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: impellerSpin 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pipe-fast,
+  .animate-pipe-medium,
+  .animate-pipe-slow,
+  .animate-impeller,
+  .animate-impeller-slow {
+    animation: none !important;
+  }
+}
+
+/* Custom subtle scrollbars for engineering deck */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}

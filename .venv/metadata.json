@@ -1,0 +1,8 @@
+{
+  "name": "Fire Pump Room Trainer",
+  "description": "Interactive P&ID water flow simulation training operators on fire pump pressure management, sequence of operation, and emergency shutdown procedures.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
